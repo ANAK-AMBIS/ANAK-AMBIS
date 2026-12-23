@@ -95,6 +95,8 @@ footer { --doodle: #2a2a2a; }
 .tautan span { padding-block: 0.5rem; font-weight: 400; color: var(--redup); }
 .isi .tautan { margin-top: auto; }
 
+.geser { display: none; }
+
 /* Anggota */
 .anggota { background: #e3d3f0; border-block: var(--garis); }
 .pengantar { margin-top: 0.75rem; max-width: 36rem; }
@@ -204,6 +206,16 @@ footer .lebar { display: flex; flex-wrap: wrap; justify-content: space-between; 
   .filter { position: relative; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 1.125rem -1.25rem 1.125rem; padding: 0.375rem 1.25rem; }
   .filter::-webkit-scrollbar { display: none; }
   .filter button { flex: none; padding-inline: 0.9375rem; font-size: 0.9375rem; background: var(--kertas); }
+  /* Project jadi kartu geser, satu per layar */
+  .projects { display: flex; gap: 0.875rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: -1.25rem; padding: 0.625rem 1.25rem; }
+  .projects::-webkit-scrollbar { display: none; }
+  .project { flex: none; width: 86%; scroll-snap-align: start; }
+  .project:only-child { width: 100%; }
+  .geser { display: flex; align-items: center; justify-content: center; gap: 1.25rem; margin-top: 0.75rem; }
+  .geser p { min-width: 4.5rem; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .geser button { display: grid; place-items: center; width: 48px; height: 48px; color: inherit; background: #fff; border: var(--garis); border-radius: 50%; cursor: pointer; }
+  .geser button:disabled { opacity: 0.35; cursor: default; }
+  .geser path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   /* 4 monster di bawah, 1 dari kiri, 2 dari kanan */
   .gerombolan { display: block; position: relative; aspect-ratio: 2 / 1; }
   .gerombolan .monster:nth-child(n) { position: absolute; z-index: 1; width: 24%; margin: 0; bottom: -2%; }
@@ -216,6 +228,10 @@ footer .lebar { display: flex; flex-wrap: wrap; justify-content: space-between; 
   .gerombolan .monster:nth-child(5) { right: -3%; bottom: calc(100% + 4.1rem - 13vw); rotate: -96deg; --samping: 45%; --turun: 0%; }
   .tujuan { grid-template-columns: 1fr; }
   .nav > div { gap: 1.25rem; }
+}
+
+@media (max-width: 46rem) {
+  .project:not(:target), .panggung img { animation: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

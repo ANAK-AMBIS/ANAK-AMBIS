@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import Monster from "./Monster";
 import { kategori, projects } from "@/data/projects";
@@ -10,6 +10,8 @@ const panggilan = Object.fromEntries(members.map((m) => [m.github, m.panggilan])
 
 export default function DaftarProject() {
   const [pilihan, setPilihan] = useState("semua");
+  const [posisi, setPosisi] = useState(0);
+  const deret = useRef(null);
 
   // Link project dari kartu anggota tetap jalan walau project-nya sedang tersaring.
   useEffect(() => {
@@ -24,6 +26,8 @@ export default function DaftarProject() {
   // Kartu bergeser halus ke posisi barunya. Browser lama langsung berganti tanpa animasi.
   const saring = (id) => {
     if (id === pilihan) return;
+    deret.current.scrollTo({ left: 0, behavior: "instant" });
+    setPosisi(0);
     if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setPilihan(id);
       return;
@@ -32,6 +36,23 @@ export default function DaftarProject() {
   };
 
   const tampil = projects.filter((p) => pilihan === "semua" || p.kategori === pilihan);
+
+  // Khusus HP: daftar project menjadi kartu yang digeser ke samping.
+  const jarakKartu = () => {
+    const [a, b] = deret.current.children;
+    return b ? b.offsetLeft - a.offsetLeft : 0;
+  };
+  const catatPosisi = () => {
+    const el = deret.current;
+    const jarak = jarakKartu();
+    if (!jarak) return;
+    const mentok = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2;
+    setPosisi(mentok ? tampil.length - 1 : Math.round(el.scrollLeft / jarak));
+  };
+  const geser = (arah) => {
+    const halus = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    deret.current.scrollTo({ left: (posisi + arah) * jarakKartu(), behavior: halus ? "smooth" : "instant" });
+  };
 
   return (
     <>
@@ -49,7 +70,7 @@ export default function DaftarProject() {
       </div>
       <p className="sr-only" role="status">{tampil.length} project ditampilkan</p>
 
-      <ul className="projects">
+      <ul className="projects" ref={deret} onScroll={catatPosisi}>
         {tampil.map((p) => (
           <li key={p.id} id={p.id} className={`project k-${p.kategori}`} style={{ viewTransitionName: `project-${p.id}` }}>
             <div className="panggung">
@@ -78,6 +99,18 @@ export default function DaftarProject() {
           </li>
         ))}
       </ul>
+
+      {tampil.length > 1 && (
+        <div className="geser">
+          <button type="button" onClick={() => geser(-1)} disabled={posisi === 0} aria-label="Project sebelumnya">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <p>{posisi + 1} dari {tampil.length}</p>
+          <button type="button" onClick={() => geser(1)} disabled={posisi >= tampil.length - 1} aria-label="Project berikutnya">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      )}
     </>
   );
 }
