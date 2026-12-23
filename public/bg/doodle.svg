@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="510" viewBox="0 0 480 510" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(60 62) rotate(-8)"><path d="M-26-8Q0-32 26-8M-16 4Q0-10 16 4"/><circle cy="16" r="4.5" fill="#000"/></g>
+<g transform="translate(178 44) rotate(0)"><circle r="22"/><circle cx="7" cy="-5" r="8" fill="#000"/></g>
+<g transform="translate(300 72) rotate(6)"><path d="m-14-16-16 16 16 16M14-16 30 0 14 16M5-22-5 22"/></g>
+<g transform="translate(414 50) rotate(10)"><path d="M6-28-16 4H0L-6 28 18-6H2Z"/></g>
+<g transform="translate(112 162) rotate(-12)"><path d="M-24 18Q-22-14 6-26 2-2 24 18ZM-9 0 2 6M-16 9-6 14"/></g>
+<g transform="translate(238 166) rotate(-5)"><rect x="-28" y="-21" width="56" height="42" rx="7"/><path d="m-17-8 8 8-8 8M-1 9H14"/></g>
+<g transform="translate(352 158) rotate(0)"><circle cx="-12" cy="4" r="9"/><circle cx="10" cy="-10" r="6"/><circle cx="12" cy="12" r="4"/></g>
+<g transform="translate(46 262) rotate(0)"><path d="m-24 24 4-16L14-26 26-14-8 20ZM6-18 18-6M-20 8-8 20"/></g>
+<g transform="translate(166 276) rotate(8)"><path d="M-30-10Q0 4 30-10 26 22 0 22T-30-10ZM-17-5-11 6-4-3M4-3 11 6 17-5"/></g>
+<g transform="translate(282 264) rotate(0)"><path d="M0-22Q3-3 22 0 3 3 0 22-3 3-22 0-3-3 0-22Z"/></g>
+<g transform="translate(402 250) rotate(-10)"><path d="M-12-26V-14M12-26V-14M-20-14H20V0Q20 12 0 12T-20 0ZM0 12Q0 28 16 26T30 34"/></g>
+<g transform="translate(98 370) rotate(12)"><path d="M0-22Q3-3 22 0 3 3 0 22-3 3-22 0-3-3 0-22Z"/></g>
+<g transform="translate(222 378) rotate(0)"><path d="M-26 14Q-26-22 6-20 26-16 20 4 10 18-2 8-8-6 6-6"/></g>
+<g transform="translate(340 362) rotate(14)"><path d="M-26-8Q0-32 26-8M-16 4Q0-10 16 4"/><circle cy="16" r="4.5" fill="#000"/></g>
+<g transform="translate(436 356) rotate(30)"><circle cx="-12" cy="4" r="9"/><circle cx="10" cy="-10" r="6"/><circle cx="12" cy="12" r="4"/></g>
+<g transform="translate(50 456) rotate(7)"><rect x="-28" y="-21" width="56" height="42" rx="7"/><path d="m-17-8 8 8-8 8M-1 9H14"/></g>
+<g transform="translate(152 460) rotate(-14)"><path d="M6-28-16 4H0L-6 28 18-6H2Z"/></g>
+<g transform="translate(290 462) rotate(0)"><circle r="22"/><circle cx="7" cy="-5" r="8" fill="#000"/></g>
+<g transform="translate(400 452) rotate(-10)"><path d="m-14-16-16 16 16 16M14-16 30 0 14 16M5-22-5 22"/></g>
+</svg>
